@@ -10,7 +10,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o Computer_Simlautor_Android_Project.zip -d project
+        run: |
+          unzip -o Computer_Simlautor_Android_Project.zip -d project
+          cat << 'EOF' > project/build.gradle
+          buildscript {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+              dependencies {
+                  classpath 'com.android.tools.build:gradle:8.2.2'
+              }
+          }
+          allprojects {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          EOF
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
